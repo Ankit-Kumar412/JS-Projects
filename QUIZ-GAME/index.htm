@@ -18,6 +18,43 @@
         </div>
     </div>
 
+<!-- now the page where the Q are displayed to the player -->
+
+ <div lcass="screen" id="quiz-screen">
+
+    <h2 id="question-text">Question Here</h2>
+
+    <div class="quiz-info">
+        <p> Question 
+            <span id="current-question">1</span>of
+            <span id="total-question">5</span>
+        </p> Score:
+             <span id="score">0</span>
+    </div>
+
+    <div id="answer-container" class="answer-container">
+        <!-- Answer buttons will go here , we will be adding them here using 
+         DOM manupulation via js on later stages . -->
+    </div>
+
+    <div class="progress-bar">
+        <div id="progress" class="progress">
+            <!-- the progress bar comes here  -->
+        </div>
+    </div>
+
+ </div>
+
+ <!-- Now the last page of the game , when the result is announced and verdict is given on the perfrmance  -->
+
+<div id="result-screen" class="screen">
+<h2>Quiz Result</h2>
+<div class="result-info">
+    <p>Your score <span id="final-score">0</span> out of <span id="possible-score">5</span> </p>
+    <div id="result-message">padh le</div>
+    <button id="restart-mesage">Retake ?</button>
+</div>
+</div>
 
 </body>
 </html>
