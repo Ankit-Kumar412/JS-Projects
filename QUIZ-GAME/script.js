@@ -67,9 +67,8 @@ const totalQuestions=Question.length;//gives the total number of Q in the quiz
 
 //now updating the total number of Q in the quis according to the number of Q
 
-const ToatalQspan=document.querySelector("#total-questions"); 
-const text=document.createTextNode(toatalQuestions);
-totalQspan.appendChild(text);
+const TotalQspan=document.querySelector("#total-question"); 
+TotalQspan.textContent=totalQuestions;
 
 let currentQIndex=0;
 let score=0;
@@ -82,12 +81,12 @@ const restartQuizBtn=document.querySelector("#restart");
 startQuizBtn.addEventListener("click",startQuiz);
 
 
-const scoreSpan=document.querySelector("score");
-const startScreen=document.querySelector("#screen");
+const scoreSpan=document.querySelector("#score");
+const startScreen=document.querySelector("#start-screen");
 const quizScreen=document.querySelector("#quiz-screen");
 const progressBar=document.querySelector("#progress");
 const questionText=document.querySelector("#question-text");
-const answerContainer=document.querySelector("#answer-conatainer");
+const answerContainer=document.querySelector("#answer-container");
 const currentQspan=document.querySelector("#current-question");
 const resultScreen=document.querySelector("#result-screen");
 
@@ -113,13 +112,13 @@ function showQuestion(){
   answerDisabled=false;
   const currentQuestion=Question[currentQIndex];
 
-currentQIndex.innerHTML=currentQIndex+1;// this will show at which Q a particular user is 
+currentQspan.innerHTML=currentQIndex+1;// this will show at which Q a particular user is 
 // claculating the progress of the user and showing in the progress bar 
 const progressPercentage=((currentQIndex+1)/totalQuestions)*100;
 progressBar.style.width=progressPercentage+"%";
 
 // Q is selected form the list and is displayed in the screen
-let question=Qusetion[currentQIndex].question;
+let question=Question[currentQIndex].question;
 questionText.innerHTML=question;
 
 
@@ -156,15 +155,16 @@ answerDisabled=true;
 const btnClicked=event.target ;// this returns the exact html  of the container which was clicked by the user 
 const btnText=btnClicked.textContent; // to to extract the text content form the button;
 const correct_answer=Question[currentQIndex].correct_answer;// accessing the correct answer 
-const isCorrect=false;
+let isCorrect=false;
 
-optionsArray.forEach((option)=>{
-  if(option==btnText&&btnText==correct_answer){
-    option.classList.add("correct");
+// Convert the container's child buttons into an array to loop over them
+Array.from(answerContainer.children).forEach((button) => {
+  if (button.textContent === correct_answer) {
+    button.classList.add("correct");
     isCorrect=true;
-  }
-  else{
-    option.classList.add("incorrect");
+  } else if (button.textContent === btnText) {
+    // If this is the wrong button the user clicked, turn it red
+    button.classList.add("incorrect"); 
   }
 });
 
@@ -186,7 +186,7 @@ scoreSpan.textContent=score;
 setTimeout(()=>{
   currentQIndex++;
 // checking if the quiz is over or not
-if(currentQIndex>Question.length){
+if(currentQIndex>=Question.length){
 
   // the quiz Q window is closed 
   quizScreen.classList.remove("active");
@@ -222,11 +222,11 @@ finalScoreSpan.textContent=score;
 possibleScore.textContent=Question.length;
 
 // the verdict about the quiz score 
-const vertict="";
+const verdict="";
 if(score<=1){
   vertict="Very Poor Performance";
 }
-else if(socre>1&&score<=4){
+else if(score>1&&score<=4){
   verdict="Nice Score , Can be improved !!"
 }
 else{
